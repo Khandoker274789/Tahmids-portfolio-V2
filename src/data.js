@@ -3,7 +3,7 @@ export const profile = {
   greeting: 'Hello, I am',
   name: 'Tahmid Khandoker',
   role: 'Full Stack Web Tooling · Quantitative Trader · Technical Creator',
-  photo: '/images/me.jpg',
+  photo: `${import.meta.env.BASE_URL}images/me.jpg`,
   intro:
     'I engineer responsive web applications, quantitative trading tools, and technical breakdowns across FX, crypto, and hardware systems — backed by hands-on skills, ready to inspect.',
   focus: [
@@ -34,11 +34,11 @@ export const nav = [
 // image = photo file in public/images/   pos = which part of the photo to show
 // Every card has its own photo. Leave image: '' to show a colored card instead.
 export const skills = [
-  { image: '/images/code.jpg', pos: '45% 50%', tag: 'FULL STACK', title: 'Website Development', text: 'Responsive MERN applications, built end to end.' },
-  { image: '/images/code-network.jpg', pos: 'center 55%', tag: 'ENGINEERING', title: 'Software Engineering', text: 'Clean, scalable and maintainable software.' },
+  { image: `${import.meta.env.BASE_URL}images/code.jpg`, pos: '45% 50%', tag: 'FULL STACK', title: 'Website Development', text: 'Responsive MERN applications, built end to end.' },
+  { image: `${import.meta.env.BASE_URL}images/code-network.jpg`, pos: 'center 55%', tag: 'ENGINEERING', title: 'Software Engineering', text: 'Clean, scalable and maintainable software.' },
   { image: '', pos: 'center', tag: 'AI', title: 'AI Programming', text: 'Building intelligent, data-driven programs.' },
-  { image: '/images/forex-chart.jpg', pos: '40% 50%', tag: '3 YEARS', title: 'Market Analysis', text: 'Three years of disciplined price and trend analysis.' },
-  { image: '/images/dashboard.jpg', pos: '60% 50%', tag: 'FX · STOCKS', title: 'Forex & Stock Analysis', text: 'Technical analysis across currency pairs and equities.' },
-  { image: '/images/pine-script.jpg', pos: 'center', tag: 'INDICATORS', title: 'Pine Script', text: 'Custom indicators and strategies, written and edited.' },
-  { image: '/images/city-night.jpg', pos: 'center', tag: 'VISUAL', title: 'Photography', text: 'Composition, light and storytelling through the lens.' },
+  { image: `${import.meta.env.BASE_URL}images/forex-chart.jpg`, pos: '40% 50%', tag: '3 YEARS', title: 'Market Analysis', text: 'Three years of disciplined price and trend analysis.' },
+  { image: `${import.meta.env.BASE_URL}images/dashboard.jpg`, pos: '60% 50%', tag: 'FX · STOCKS', title: 'Forex & Stock Analysis', text: 'Technical analysis across currency pairs and equities.' },
+  { image: `${import.meta.env.BASE_URL}images/pine-script.jpg`, pos: 'center', tag: 'INDICATORS', title: 'Pine Script', text: 'Custom indicators and strategies, written and edited.' },
+  { image: `${import.meta.env.BASE_URL}images/city-night.jpg`, pos: 'center', tag: 'VISUAL', title: 'Photography', text: 'Composition, light and storytelling through the lens.' },
 ];

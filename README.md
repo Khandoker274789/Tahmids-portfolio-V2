@@ -1,5 +1,8 @@
 # Tahmid Khandoker — Portfolio
 
+## Live website
+https://khandoker274789.github.io/Tahmids-portfolio-V2/
+
 ## Start (3 steps)
 1. Install Node.js (version 18 or newer) from nodejs.org
 2. In this folder run:  `npm install`

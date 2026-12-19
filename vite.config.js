@@ -5,5 +5,6 @@ import react from '@vitejs/plugin-react';
 // "/api" calls are forwarded to the server automatically.
 export default defineConfig({
   plugins: [react()],
+  base: '/Tahmids-portfolio-V2/',
   server: { port: 5173, proxy: { '/api': 'http://localhost:5000' } },
 });
