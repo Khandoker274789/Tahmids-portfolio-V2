@@ -5,7 +5,33 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const { TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_CHAT_ID: CHAT_ID, PORT = 5000 } = process.env;
+const allowedOrigins = new Set(
+  (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
 const app = express();
+
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  const sameOrigin = origin && origin === `${req.protocol}://${req.get('host')}`;
+
+  if (origin && !sameOrigin && !allowedOrigins.has(origin)) {
+    return res.status(403).json({ ok: false, error: 'Origin not allowed.' });
+  }
+
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.vary('Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(express.json({ limit: '10kb' }));
 
 // Simple spam guard: max 3 messages per minute per visitor
@@ -47,6 +73,8 @@ app.post('/api/contact', async (req, res) => {
     res.status(502).json({ ok: false, error: 'Could not send. Please try again.' });
   }
 });
+
+app.get('/api/health', (_, res) => res.json({ ok: true }));
 
 // After "npm run build", this same server also shows the website
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../dist');

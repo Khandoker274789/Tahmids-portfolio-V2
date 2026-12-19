@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+const contactApiUrl = import.meta.env.VITE_CONTACT_API_URL?.replace(/\/+$/, '');
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
   const [status, setStatus] = useState({ type: 'idle', text: '' });
@@ -9,7 +11,7 @@ export default function Contact() {
     e.preventDefault();
     setStatus({ type: 'sending', text: 'Sending…' });
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(`${contactApiUrl || ''}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
