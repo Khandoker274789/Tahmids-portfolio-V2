@@ -14,12 +14,15 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
+      if (!res.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('The contact form is not connected on this hosted website yet.');
+      }
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error);
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Could not send your message. Please try again.');
       setForm({ name: '', email: '', message: '', website: '' });
       setStatus({ type: 'ok', text: '✅ Message sent! I will reply soon.' });
     } catch (err) {
-      setStatus({ type: 'err', text: err.message || 'Something went wrong. Please try again.' });
+      setStatus({ type: 'err', text: err instanceof Error ? err.message : 'Something went wrong. Please try again.' });
     }
   };
 
